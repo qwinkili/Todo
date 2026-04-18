@@ -58,14 +58,17 @@ namespace Desktop.ViewModel
             LoadTasksCommand = new RelayCommand(async _ => await LoadTasks());
             CompleteTaskCommand = new RelayCommand(async _ => await CompleteTask());
             DeleteTaskCommand = new RelayCommand(async _ => await DeleteTask());
+
             OpenAddTaskCommand = new RelayCommand(_ =>
             {
                 MainWindow.Instance.Navigate(new Desktop.View.AddTaskPage());
             });
+
             OpenHistoryCommand = new RelayCommand(_ =>
             {
                 MainWindow.Instance.Navigate(new Desktop.View.HistoryPage());
             });
+
             LogoutCommand = new RelayCommand(_ =>
             {
                 AuthState.Token = null;
@@ -89,12 +92,17 @@ namespace Desktop.ViewModel
                 }
 
                 SelectedTask = Tasks.FirstOrDefault();
+
+                OnPropertyChanged(nameof(Tasks));
+                OnPropertyChanged(nameof(HasTasks));
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
         }
+
+        public bool HasTasks => Tasks.Count > 0;
 
         private async System.Threading.Tasks.Task CompleteTask()
         {

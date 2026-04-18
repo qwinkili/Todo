@@ -29,7 +29,9 @@
                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
                         <Ellipse Width="48" Height="48" Fill="#D9D9D9"/>
                         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="Profile" FontWeight="SemiBold" FontSize="14"/>
+                            <TextBlock Text="Profile"
+                                       FontWeight="SemiBold"
+                                       FontSize="14"/>
                             <TextBlock Text="{Binding UserName}"
                                        FontSize="13"
                                        Foreground="{StaticResource SecondaryTextBrush}"/>
@@ -42,19 +44,24 @@
                             CornerRadius="15"
                             Padding="15,8"
                             Margin="0,0,10,0">
-                        <TextBlock Text="All" Foreground="White" FontWeight="SemiBold"/>
+                        <TextBlock Text="All"
+                                   Foreground="White"
+                                   FontWeight="SemiBold"/>
                     </Border>
 
                     <Border Style="{StaticResource CategoryBorderStyle}">
-                        <TextBlock Text="Study" Foreground="{StaticResource MainTextBrush}"/>
+                        <TextBlock Text="Study"
+                                   Foreground="{StaticResource MainTextBrush}"/>
                     </Border>
 
                     <Border Style="{StaticResource CategoryBorderStyle}">
-                        <TextBlock Text="Work" Foreground="{StaticResource MainTextBrush}"/>
+                        <TextBlock Text="Work"
+                                   Foreground="{StaticResource MainTextBrush}"/>
                     </Border>
 
                     <Border Style="{StaticResource CategoryBorderStyle}">
-                        <TextBlock Text="Personal" Foreground="{StaticResource MainTextBrush}"/>
+                        <TextBlock Text="Personal"
+                                   Foreground="{StaticResource MainTextBrush}"/>
                     </Border>
                 </StackPanel>
 
@@ -77,36 +84,54 @@
                             Style="{StaticResource SecondaryButtonStyle}"/>
                 </StackPanel>
 
-                <ListBox Grid.Row="3"
-                         ItemsSource="{Binding Tasks}"
-                         SelectedItem="{Binding SelectedTask}"
-                         BorderThickness="0"
-                         Background="Transparent">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate DataType="{x:Type model:TaskDto}">
-                            <Border Background="White"
-                                    CornerRadius="15"
-                                    BorderBrush="#EAEAEA"
-                                    BorderThickness="1"
-                                    Padding="15"
-                                    Margin="0,0,0,10">
-                                <DockPanel>
-                                    <CheckBox IsChecked="{Binding IsCompleted}"
-                                              IsHitTestVisible="False"
-                                              Margin="0,0,10,0"/>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Title}"
-                                                   FontSize="16"
-                                                   FontWeight="SemiBold"/>
-                                        <TextBlock Text="{Binding Date, StringFormat=dd.MM.yyyy}"
-                                                   FontSize="13"
-                                                   Foreground="Gray"/>
-                                    </StackPanel>
-                                </DockPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                <Grid Grid.Row="3">
+                    <ListBox ItemsSource="{Binding Tasks}"
+                             SelectedItem="{Binding SelectedTask}"
+                             BorderThickness="0"
+                             Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type model:TaskDto}">
+                                <Border Background="White"
+                                        CornerRadius="15"
+                                        BorderBrush="#EAEAEA"
+                                        BorderThickness="1"
+                                        Padding="15"
+                                        Margin="0,0,0,10">
+                                    <DockPanel>
+                                        <CheckBox IsChecked="{Binding IsCompleted}"
+                                                  IsHitTestVisible="False"
+                                                  Margin="0,0,10,0"/>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}"
+                                                       FontSize="16"
+                                                       FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Date, StringFormat=dd.MM.yyyy}"
+                                                       FontSize="13"
+                                                       Foreground="Gray"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Text="Нет задач"
+                               FontSize="18"
+                               Foreground="Gray"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasTasks}" Value="False">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
             </Grid>
         </Border>
 
@@ -117,20 +142,29 @@
                            Style="{StaticResource PageTitleTextStyle}"
                            Margin="0,0,0,20"/>
 
-                <TextBlock Text="Title" FontWeight="SemiBold" FontSize="15"/>
+                <TextBlock Text="Title"
+                           FontWeight="SemiBold"
+                           FontSize="15"/>
+
                 <TextBlock Text="{Binding SelectedTask.Title}"
                            FontSize="20"
                            FontWeight="Bold"
                            Foreground="{StaticResource MainTextBrush}"
                            Margin="0,0,0,20"/>
 
-                <TextBlock Text="Date" FontWeight="SemiBold" FontSize="15"/>
+                <TextBlock Text="Date"
+                           FontWeight="SemiBold"
+                           FontSize="15"/>
+
                 <TextBlock Text="{Binding SelectedTask.Date, StringFormat=dd.MM.yyyy}"
                            FontSize="15"
                            Foreground="{StaticResource SecondaryTextBrush}"
                            Margin="0,0,0,20"/>
 
-                <TextBlock Text="Description" FontWeight="SemiBold" FontSize="15"/>
+                <TextBlock Text="Description"
+                           FontWeight="SemiBold"
+                           FontSize="15"/>
+
                 <TextBlock Text="{Binding SelectedTask.Description}"
                            TextWrapping="Wrap"
                            FontSize="15"

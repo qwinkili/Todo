@@ -1,14 +1,29 @@
 ﻿<Window x:Class="Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:services="clr-namespace:Desktop.Services"
         Title="Todo"
         Height="720"
         Width="1280"
-        WindowStartupLocation="CenterScreen"
-        ResizeMode="NoResize"
-        Background="{StaticResource WindowBackgroundBrush}">
+        WindowStartupLocation="CenterScreen">
 
-    <Frame Name="MainFrame"
-           NavigationUIVisibility="Hidden"/>
+    <Grid>
+        <Frame Name="MainFrame"
+               NavigationUIVisibility="Hidden"/>
 
+        <!-- Loader -->
+        <Grid Background="#80000000"
+              Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ProgressBar Width="200"
+                             Height="20"
+                             IsIndeterminate="True"/>
+                <TextBlock Text="Загрузка..."
+                           Foreground="White"
+                           Margin="0,10,0,0"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
 </Window>

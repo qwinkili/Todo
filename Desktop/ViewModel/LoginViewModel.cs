@@ -95,7 +95,7 @@ namespace Desktop.ViewModel
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageService.ShowError(ex.Message);
             }
         }
     }
