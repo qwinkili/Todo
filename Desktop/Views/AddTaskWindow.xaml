@@ -6,30 +6,33 @@
         Width="500"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
-        Background="#F5F7FB">
+        Background="{StaticResource WindowBackgroundBrush}">
     <Grid Margin="20">
-        <Border Background="White" CornerRadius="20" Padding="20">
+        <Border Style="{StaticResource CardBorderStyle}">
             <StackPanel>
                 <TextBlock Text="Добавить задачу"
-                           FontSize="26"
-                           FontWeight="Bold"
+                           Style="{StaticResource PageTitleTextStyle}"
                            Margin="0,0,0,20"
                            HorizontalAlignment="Center"/>
 
-                <TextBlock Text="Название"/>
-                <TextBox Name="TitleTextBox" Height="35" Margin="0,5,0,15"/>
+                <TextBlock Text="Название" Style="{StaticResource FieldLabelTextStyle}"/>
+                <Border Style="{StaticResource InputBorderStyle}">
+                    <TextBox Name="TitleTextBox" Style="{StaticResource InputTextBoxStyle}"/>
+                </Border>
 
-                <TextBlock Text="Описание"/>
-                <TextBox Name="DescriptionTextBox"
-                         Height="100"
-                         Margin="0,5,0,15"
-                         TextWrapping="Wrap"
-                         AcceptsReturn="True"/>
+                <TextBlock Text="Описание" Style="{StaticResource FieldLabelTextStyle}"/>
+                <Border Style="{StaticResource InputBorderStyle}">
+                    <TextBox Name="DescriptionTextBox"
+                             Style="{StaticResource InputTextBoxStyle}"
+                             Height="80"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"/>
+                </Border>
 
-                <TextBlock Text="Дата"/>
+                <TextBlock Text="Дата" Style="{StaticResource FieldLabelTextStyle}"/>
                 <DatePicker Name="TaskDatePicker" Margin="0,5,0,15"/>
 
-                <TextBlock Text="Категория"/>
+                <TextBlock Text="Категория" Style="{StaticResource FieldLabelTextStyle}"/>
                 <ComboBox Name="CategoryComboBox" Height="35" Margin="0,5,0,20">
                     <ComboBoxItem Content="Study"/>
                     <ComboBoxItem Content="Work"/>
@@ -37,11 +40,8 @@
                 </ComboBox>
 
                 <Button Content="Сохранить"
-                        Height="45"
                         Click="SaveButton_Click"
-                        Background="#5D5FEF"
-                        Foreground="White"
-                        BorderThickness="0"/>
+                        Style="{StaticResource PrimaryButtonStyle}"/>
             </StackPanel>
         </Border>
     </Grid>

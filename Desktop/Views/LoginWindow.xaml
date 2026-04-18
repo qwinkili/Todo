@@ -6,14 +6,14 @@
         Width="1200"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
-        Background="#F5F7FB">
+        Background="{StaticResource WindowBackgroundBrush}">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="2*" />
             <ColumnDefinition Width="3*" />
         </Grid.ColumnDefinitions>
 
-        <Border Grid.Column="0" Background="#5D5FEF">
+        <Border Grid.Column="0" Background="{StaticResource PrimaryBrush}">
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                 <Image Source="/images/logo.png"
                        Width="120"
@@ -34,61 +34,38 @@
 
         <Grid Grid.Column="1">
             <Border Width="420"
+                    Style="{StaticResource CardBorderStyle}"
                     Padding="35"
-                    Background="White"
-                    CornerRadius="25"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Log In"
-                               FontSize="28"
-                               FontWeight="Bold"
+                               Style="{StaticResource PageTitleTextStyle}"
                                Margin="0,0,0,25"
                                HorizontalAlignment="Center"/>
 
-                    <TextBlock Text="Email"
-                               Margin="0,0,0,8"
-                               FontSize="14"
-                               Foreground="#444"/>
+                    <TextBlock Text="Email" Style="{StaticResource FieldLabelTextStyle}"/>
 
-                    <Border Background="#F3F4F8" CornerRadius="12" Padding="12" Margin="0,0,0,15">
+                    <Border Style="{StaticResource InputBorderStyle}">
                         <TextBox Name="EmailTextBox"
-                                 BorderThickness="0"
-                                 Background="Transparent"
-                                 FontSize="14"/>
+                                 Style="{StaticResource InputTextBoxStyle}"/>
                     </Border>
 
-                    <TextBlock Text="Password"
-                               Margin="0,0,0,8"
-                               FontSize="14"
-                               Foreground="#444"/>
+                    <TextBlock Text="Password" Style="{StaticResource FieldLabelTextStyle}"/>
 
-                    <Border Background="#F3F4F8" CornerRadius="12" Padding="12" Margin="0,0,0,20">
+                    <Border Style="{StaticResource InputBorderStyle}" Margin="0,0,0,20">
                         <PasswordBox Name="PasswordTextBox"
-                                     BorderThickness="0"
-                                     Background="Transparent"
-                                     FontSize="14"/>
+                                     Style="{StaticResource InputPasswordBoxStyle}"/>
                     </Border>
 
-                    <Border CornerRadius="14" Background="#5D5FEF" Height="48" Margin="0,0,0,15">
-                        <Button Content="Log In"
-                                Click="LoginButton_Click"
-                                Foreground="White"
-                                Background="Transparent"
-                                BorderThickness="0"
-                                FontSize="15"
-                                FontWeight="SemiBold"
-                                Cursor="Hand"/>
-                    </Border>
+                    <Button Content="Log In"
+                            Click="LoginButton_Click"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="0,0,0,15"/>
 
                     <Button Content="Create account"
                             Click="CreateAccountButton_Click"
-                            Background="Transparent"
-                            BorderThickness="0"
-                            Foreground="#5D5FEF"
-                            FontSize="14"
-                            Cursor="Hand"
-                            HorizontalAlignment="Center"/>
+                            Style="{StaticResource TextButtonStyle}"/>
                 </StackPanel>
             </Border>
         </Grid>
