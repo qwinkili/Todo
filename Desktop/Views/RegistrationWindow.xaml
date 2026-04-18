@@ -84,6 +84,7 @@
 
                     <Border CornerRadius="14" Background="#5D5FEF" Height="48" Margin="0,0,0,15">
                         <Button Content="Register"
+                                Click="RegisterButton_Click"
                                 Foreground="White"
                                 Background="Transparent"
                                 BorderThickness="0"

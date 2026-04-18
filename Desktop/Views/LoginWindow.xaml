@@ -72,6 +72,7 @@
 
                     <Border CornerRadius="14" Background="#5D5FEF" Height="48" Margin="0,0,0,15">
                         <Button Content="Log In"
+                                Click="LoginButton_Click"
                                 Foreground="White"
                                 Background="Transparent"
                                 BorderThickness="0"

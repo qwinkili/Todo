@@ -1,0 +1,45 @@
+﻿<Window x:Class="Desktop.Views.MainEmptyWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Main Empty"
+        Height="720"
+        Width="1200"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F5F7FB">
+    <Grid>
+        <Border Background="#5D5FEF" Height="90" VerticalAlignment="Top">
+            <DockPanel Margin="30,0">
+                <TextBlock Text="Todo"
+                           Foreground="White"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Main Empty"
+                       FontSize="36"
+                       FontWeight="Bold"
+                       Foreground="#222"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,15"/>
+
+            <TextBlock Text="Пока задач нет"
+                       FontSize="20"
+                       Foreground="#666"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,30"/>
+
+            <Button Content="Закрыть"
+                    Width="180"
+                    Height="45"
+                    Click="CloseButton_Click"
+                    Background="#5D5FEF"
+                    Foreground="White"
+                    BorderThickness="0"
+                    FontSize="16"/>
+        </StackPanel>
+    </Grid>
+</Window>
