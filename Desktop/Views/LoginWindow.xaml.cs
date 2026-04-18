@@ -1,5 +1,8 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using Desktop.Helpers;
+using Desktop.Repository;
+using Todo.Entities;
 
 namespace Desktop.Views
 {
@@ -27,9 +30,20 @@ namespace Desktop.Views
                 return;
             }
 
-            MainEmptyWindow mainEmptyWindow = new MainEmptyWindow();
-            mainEmptyWindow.Show();
-            Close();
+            try
+            {
+                UserModel user = UserRepository.Login(email, password);
+
+                MessageBox.Show($"Добро пожаловать, {user.Name}!");
+
+                MainEmptyWindow mainEmptyWindow = new MainEmptyWindow();
+                mainEmptyWindow.Show();
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void CreateAccountButton_Click(object sender, RoutedEventArgs e)

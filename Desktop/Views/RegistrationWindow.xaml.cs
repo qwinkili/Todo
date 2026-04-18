@@ -1,5 +1,8 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using Desktop.Helpers;
+using Desktop.Repository;
+using Todo.Entities;
 
 namespace Desktop.Views
 {
@@ -34,9 +37,21 @@ namespace Desktop.Views
                 return;
             }
 
-            MainEmptyWindow mainEmptyWindow = new MainEmptyWindow();
-            mainEmptyWindow.Show();
-            Close();
+            try
+            {
+                UserModel user = new UserModel(name, email, password);
+                UserRepository.Register(user);
+
+                MessageBox.Show("Регистрация прошла успешно.");
+
+                MainEmptyWindow mainEmptyWindow = new MainEmptyWindow();
+                mainEmptyWindow.Show();
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void BackToLoginButton_Click(object sender, RoutedEventArgs e)
