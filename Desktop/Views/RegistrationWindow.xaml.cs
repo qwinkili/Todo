@@ -2,6 +2,7 @@
 using System.Windows;
 using Desktop.Helpers;
 using Desktop.Repository;
+using Desktop.Session;
 using Todo.Entities;
 
 namespace Desktop.Views
@@ -41,11 +42,10 @@ namespace Desktop.Views
             {
                 UserModel user = new UserModel(name, email, password);
                 UserRepository.Register(user);
+                SessionManager.CurrentUser = user;
 
-                MessageBox.Show("Регистрация прошла успешно.");
-
-                MainEmptyWindow mainEmptyWindow = new MainEmptyWindow();
-                mainEmptyWindow.Show();
+                MainEmptyWindow mainWindow = new MainEmptyWindow();
+                mainWindow.Show();
                 Close();
             }
             catch (Exception ex)
