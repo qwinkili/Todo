@@ -1,6 +1,8 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using Desktop.Session;
 using Todo.Entities;
 
@@ -69,7 +71,9 @@ namespace Desktop.View
                     BorderThickness = new Thickness(1),
                     Padding = new Thickness(15),
                     Margin = new Thickness(0, 0, 0, 10),
-                    Cursor = System.Windows.Input.Cursors.Hand
+                    Cursor = System.Windows.Input.Cursors.Hand,
+                    RenderTransformOrigin = new Point(0.5, 0.5),
+                    RenderTransform = new ScaleTransform(1, 1)
                 };
 
                 DockPanel dockPanel = new DockPanel();
@@ -108,6 +112,9 @@ namespace Desktop.View
 
                 taskBorder.Child = dockPanel;
 
+                taskBorder.MouseEnter += TaskBorder_MouseEnter;
+                taskBorder.MouseLeave += TaskBorder_MouseLeave;
+
                 taskBorder.MouseLeftButtonUp += (s, e) =>
                 {
                     _selectedTask = task;
@@ -119,6 +126,36 @@ namespace Desktop.View
 
             _selectedTask = SessionManager.CurrentUser.Tasks[0];
             ShowTaskDetails(_selectedTask);
+        }
+
+        private void TaskBorder_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            Border border = sender as Border;
+            if (border == null) return;
+
+            ScaleTransform scale = border.RenderTransform as ScaleTransform;
+            if (scale == null) return;
+
+            DoubleAnimation animationX = new DoubleAnimation(1.03, TimeSpan.FromMilliseconds(150));
+            DoubleAnimation animationY = new DoubleAnimation(1.03, TimeSpan.FromMilliseconds(150));
+
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, animationX);
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, animationY);
+        }
+
+        private void TaskBorder_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            Border border = sender as Border;
+            if (border == null) return;
+
+            ScaleTransform scale = border.RenderTransform as ScaleTransform;
+            if (scale == null) return;
+
+            DoubleAnimation animationX = new DoubleAnimation(1, TimeSpan.FromMilliseconds(150));
+            DoubleAnimation animationY = new DoubleAnimation(1, TimeSpan.FromMilliseconds(150));
+
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, animationX);
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, animationY);
         }
 
         private void ShowTaskDetails(TaskModel task)
