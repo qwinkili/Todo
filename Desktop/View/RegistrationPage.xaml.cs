@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using Desktop.Api;
 using Desktop.Helpers;
 using Desktop.Models;
+using Desktop.Services;
 using Desktop.Session;
 using Todo.Entities;
 
@@ -49,7 +50,12 @@ namespace Desktop.View
                     Password = password
                 };
 
-                await ApiClient.RegisterAsync(request);
+                AuthResponse response = await ApiClient.RegisterAsync(request);
+
+                if (!string.IsNullOrWhiteSpace(response.Token))
+                {
+                    TokenStorageService.SaveToken(response.Token);
+                }
 
                 SessionManager.CurrentUser = new UserModel
                 {

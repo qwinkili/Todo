@@ -6,8 +6,8 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using Desktop.Api;
 using Desktop.Models;
+using Desktop.Services;
 using Desktop.Session;
-using Todo.Entities;
 
 namespace Desktop.View
 {
@@ -236,6 +236,15 @@ namespace Desktop.View
         private void HistoryButton_Click(object sender, RoutedEventArgs e)
         {
             MainWindow.Instance.Navigate(new HistoryPage());
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            AuthState.Token = null;
+            TokenStorageService.ClearToken();
+            SessionManager.CurrentUser = null;
+
+            MainWindow.Instance.Navigate(new LoginPage());
         }
     }
 }

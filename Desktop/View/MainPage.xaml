@@ -59,15 +59,21 @@
 
                 <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,20">
                     <Button Content="Добавить задачу"
-                            Width="180"
-                            Margin="0,0,10,0"
-                            Click="AddTaskButton_Click"
-                            Style="{StaticResource PrimaryButtonStyle}"/>
+            Width="180"
+            Margin="0,0,10,0"
+            Click="AddTaskButton_Click"
+            Style="{StaticResource PrimaryButtonStyle}"/>
 
                     <Button Content="История"
-                            Width="140"
-                            Click="HistoryButton_Click"
-                            Style="{StaticResource SecondaryButtonStyle}"/>
+            Width="140"
+            Margin="0,0,10,0"
+            Click="HistoryButton_Click"
+            Style="{StaticResource SecondaryButtonStyle}"/>
+
+                    <Button Content="Выход"
+            Width="120"
+            Click="LogoutButton_Click"
+            Style="{StaticResource SecondaryButtonStyle}"/>
                 </StackPanel>
 
                 <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
