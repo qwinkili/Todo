@@ -28,27 +28,6 @@ namespace Desktop.Repository
             if (userExists)
                 throw new Exception("Пользователь с такой почтой уже существует.");
 
-            user.Tasks.Add(new TaskModel(
-                "Сделать лабораторную",
-                "Нужно закончить лабораторную работу по WPF и проверить интерфейс.",
-                DateTime.Now.AddDays(1),
-                "Study"
-            ));
-
-            user.Tasks.Add(new TaskModel(
-                "Купить продукты",
-                "Купить молоко, хлеб, яйца и фрукты.",
-                DateTime.Now.AddDays(2),
-                "Personal"
-            ));
-
-            user.Tasks.Add(new TaskModel(
-                "Подготовить отчет",
-                "Собрать данные и подготовить отчет по проекту.",
-                DateTime.Now.AddDays(3),
-                "Work"
-            ));
-
             _users.Add(user);
         }
 

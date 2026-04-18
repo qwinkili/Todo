@@ -1,5 +1,4 @@
-﻿using System;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Desktop.Session;
@@ -32,6 +31,33 @@ namespace Desktop.Views
 
             if (SessionManager.CurrentUser == null)
                 return;
+
+            if (SessionManager.CurrentUser.Tasks.Count == 0)
+            {
+                ClearTaskDetails();
+
+                Border emptyBorder = new Border
+                {
+                    Background = Brushes.White,
+                    CornerRadius = new CornerRadius(15),
+                    BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#EAEAEA")),
+                    BorderThickness = new Thickness(1),
+                    Padding = new Thickness(20),
+                    Margin = new Thickness(0, 0, 0, 10)
+                };
+
+                TextBlock emptyText = new TextBlock
+                {
+                    Text = "У вас пока нет задач. Нажмите \"Добавить задачу\".",
+                    FontSize = 16,
+                    Foreground = Brushes.Gray,
+                    TextWrapping = TextWrapping.Wrap
+                };
+
+                emptyBorder.Child = emptyText;
+                TasksPanel.Children.Add(emptyBorder);
+                return;
+            }
 
             foreach (TaskModel task in SessionManager.CurrentUser.Tasks)
             {
@@ -91,15 +117,8 @@ namespace Desktop.Views
                 TasksPanel.Children.Add(taskBorder);
             }
 
-            if (SessionManager.CurrentUser.Tasks.Count > 0)
-            {
-                _selectedTask = SessionManager.CurrentUser.Tasks[0];
-                ShowTaskDetails(_selectedTask);
-            }
-            else
-            {
-                ClearTaskDetails();
-            }
+            _selectedTask = SessionManager.CurrentUser.Tasks[0];
+            ShowTaskDetails(_selectedTask);
         }
 
         private void ShowTaskDetails(TaskModel task)
@@ -141,6 +160,23 @@ namespace Desktop.Views
             SessionManager.CurrentUser.Tasks.Remove(_selectedTask);
             MessageBox.Show("Задача удалена.");
             LoadTasks();
+        }
+
+        private void AddTaskButton_Click(object sender, RoutedEventArgs e)
+        {
+            AddTaskWindow addTaskWindow = new AddTaskWindow();
+            bool? result = addTaskWindow.ShowDialog();
+
+            if (result == true)
+            {
+                LoadTasks();
+            }
+        }
+
+        private void HistoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            HistoryWindow historyWindow = new HistoryWindow();
+            historyWindow.ShowDialog();
         }
     }
 }

@@ -18,6 +18,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
@@ -54,7 +55,26 @@
                     </Border>
                 </StackPanel>
 
-                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,20">
+                    <Button Content="Добавить задачу"
+                            Width="180"
+                            Height="40"
+                            Margin="0,0,10,0"
+                            Click="AddTaskButton_Click"
+                            Background="#5D5FEF"
+                            Foreground="White"
+                            BorderThickness="0"/>
+
+                    <Button Content="История"
+                            Width="140"
+                            Height="40"
+                            Click="HistoryButton_Click"
+                            Background="#F3F4F8"
+                            Foreground="#222"
+                            BorderThickness="0"/>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
                     <StackPanel Name="TasksPanel"/>
                 </ScrollViewer>
             </Grid>

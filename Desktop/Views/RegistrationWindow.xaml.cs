@@ -44,8 +44,8 @@ namespace Desktop.Views
                 UserRepository.Register(user);
                 SessionManager.CurrentUser = user;
 
-                MainEmptyWindow mainWindow = new MainEmptyWindow();
-                mainWindow.Show();
+                MainEmptyWindow mainEmptyWindow = new MainEmptyWindow();
+                mainEmptyWindow.Show();
                 Close();
             }
             catch (Exception ex)
