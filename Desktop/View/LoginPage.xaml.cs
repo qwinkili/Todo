@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Controls;
+using Desktop.Api;
 using Desktop.Helpers;
 using Desktop.Repository;
 using Desktop.Session;
+using Desktop.Models;
 using Todo.Entities;
 
 namespace Desktop.View
@@ -15,7 +17,7 @@ namespace Desktop.View
             InitializeComponent();
         }
 
-        private void LoginButton_Click(object sender, RoutedEventArgs e)
+        private async void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             string email = EmailTextBox.Text;
             string password = PasswordTextBox.Password;
@@ -34,7 +36,20 @@ namespace Desktop.View
 
             try
             {
-                UserModel user = UserRepository.Login(email, password);
+                LoginRequest request = new LoginRequest
+                {
+                    Email = email,
+                    Password = password
+                };
+
+                await ApiClient.LoginAsync(request);
+
+                UserModel user = new UserModel
+                {
+                    Email = email,
+                    Name = email
+                };
+
                 SessionManager.CurrentUser = user;
 
                 MainWindow.Instance.Navigate(new MainPage());

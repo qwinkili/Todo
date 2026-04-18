@@ -1,5 +1,11 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Controls;
+using Desktop.Api;
+using Desktop.Helpers;
+using Desktop.Models;
+using Desktop.Session;
+using Todo.Entities;
 
 namespace Desktop.View
 {
@@ -10,9 +16,53 @@ namespace Desktop.View
             InitializeComponent();
         }
 
-        private void RegisterButton_Click(object sender, RoutedEventArgs e)
+        private async void RegisterButton_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Пока MainPage не создан.");
+            string name = NameTextBox.Text;
+            string email = EmailTextBox.Text;
+            string password = PasswordTextBox.Password;
+
+            if (!ValidationHelper.IsValidName(name))
+            {
+                MessageBox.Show("Имя должно содержать минимум 3 символа.");
+                return;
+            }
+
+            if (!ValidationHelper.IsValidEmail(email))
+            {
+                MessageBox.Show("Введите корректную почту.");
+                return;
+            }
+
+            if (!ValidationHelper.IsValidPassword(password))
+            {
+                MessageBox.Show("Пароль должен содержать минимум 6 символов.");
+                return;
+            }
+
+            try
+            {
+                RegisterRequest request = new RegisterRequest
+                {
+                    Name = name,
+                    Email = email,
+                    Password = password
+                };
+
+                await ApiClient.RegisterAsync(request);
+
+                SessionManager.CurrentUser = new UserModel
+                {
+                    Name = name,
+                    Email = email
+                };
+
+                MainWindow.Instance.Navigate(new MainPage());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void BackToLoginButton_Click(object sender, RoutedEventArgs e)
