@@ -4,13 +4,13 @@ using System.Windows.Media;
 using Desktop.Session;
 using Todo.Entities;
 
-namespace Desktop.Views
+namespace Desktop.View
 {
-    public partial class MainEmptyWindow : Window
+    public partial class MainPage : Page
     {
         private TaskModel _selectedTask;
 
-        public MainEmptyWindow()
+        public MainPage()
         {
             InitializeComponent();
             LoadUserData();
@@ -164,19 +164,12 @@ namespace Desktop.Views
 
         private void AddTaskButton_Click(object sender, RoutedEventArgs e)
         {
-            AddTaskWindow addTaskWindow = new AddTaskWindow();
-            bool? result = addTaskWindow.ShowDialog();
-
-            if (result == true)
-            {
-                LoadTasks();
-            }
+            MainWindow.Instance.Navigate(new AddTaskPage());
         }
 
         private void HistoryButton_Click(object sender, RoutedEventArgs e)
         {
-            HistoryWindow historyWindow = new HistoryWindow();
-            historyWindow.ShowDialog();
+            MainWindow.Instance.Navigate(new HistoryPage());
         }
     }
 }

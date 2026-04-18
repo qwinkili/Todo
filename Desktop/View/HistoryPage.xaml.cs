@@ -4,11 +4,11 @@ using System.Windows.Media;
 using Desktop.Session;
 using Todo.Entities;
 
-namespace Desktop.Views
+namespace Desktop.View
 {
-    public partial class HistoryWindow : Window
+    public partial class HistoryPage : Page
     {
-        public HistoryWindow()
+        public HistoryPage()
         {
             InitializeComponent();
             LoadHistory();
@@ -68,6 +68,11 @@ namespace Desktop.Views
                 taskBorder.Child = stackPanel;
                 HistoryTasksPanel.Children.Add(taskBorder);
             }
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow.Instance.Navigate(new MainPage());
         }
     }
 }

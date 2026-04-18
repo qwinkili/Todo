@@ -1,11 +1,14 @@
 ﻿<Window x:Class="Desktop.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="MainWindow"
-        Height="450"
-        Width="800"
-        WindowStartupLocation="CenterScreen">
-    <Grid>
+        Title="Todo"
+        Height="720"
+        Width="1280"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource WindowBackgroundBrush}">
 
-    </Grid>
+    <Frame Name="MainFrame"
+           NavigationUIVisibility="Hidden"/>
+
 </Window>

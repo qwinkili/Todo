@@ -1,15 +1,16 @@
 ﻿using System;
 using System.Windows;
+using System.Windows.Controls;
 using Desktop.Helpers;
 using Desktop.Repository;
 using Desktop.Session;
 using Todo.Entities;
 
-namespace Desktop.Views
+namespace Desktop.View
 {
-    public partial class LoginWindow : Window
+    public partial class LoginPage : Page
     {
-        public LoginWindow()
+        public LoginPage()
         {
             InitializeComponent();
         }
@@ -36,9 +37,7 @@ namespace Desktop.Views
                 UserModel user = UserRepository.Login(email, password);
                 SessionManager.CurrentUser = user;
 
-                MainEmptyWindow mainWindow = new MainEmptyWindow();
-                mainWindow.Show();
-                Close();
+                MainWindow.Instance.Navigate(new MainPage());
             }
             catch (Exception ex)
             {
@@ -48,9 +47,7 @@ namespace Desktop.Views
 
         private void CreateAccountButton_Click(object sender, RoutedEventArgs e)
         {
-            RegistrationWindow registrationWindow = new RegistrationWindow();
-            registrationWindow.Show();
-            Close();
+            MainWindow.Instance.Navigate(new RegistrationPage());
         }
     }
 }

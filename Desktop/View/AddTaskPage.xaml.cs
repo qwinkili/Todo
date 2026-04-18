@@ -4,11 +4,11 @@ using System.Windows.Controls;
 using Desktop.Session;
 using Todo.Entities;
 
-namespace Desktop.Views
+namespace Desktop.View
 {
-    public partial class AddTaskWindow : Window
+    public partial class AddTaskPage : Page
     {
-        public AddTaskWindow()
+        public AddTaskPage()
         {
             InitializeComponent();
             TaskDatePicker.SelectedDate = DateTime.Now;
@@ -54,10 +54,13 @@ namespace Desktop.Views
             );
 
             SessionManager.CurrentUser.Tasks.Add(task);
-
             MessageBox.Show("Задача добавлена.");
-            DialogResult = true;
-            Close();
+            MainWindow.Instance.Navigate(new MainPage());
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow.Instance.Navigate(new MainPage());
         }
     }
 }

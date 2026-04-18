@@ -1,17 +1,22 @@
 ﻿using System.Windows;
-using Desktop.Views;
+using Desktop.View;
 
 namespace Desktop
 {
     public partial class MainWindow : Window
     {
+        public static MainWindow Instance { get; private set; }
+
         public MainWindow()
         {
             InitializeComponent();
+            Instance = this;
+            MainFrame.Navigate(new LoginPage());
+        }
 
-            LoginWindow loginWindow = new LoginWindow();
-            loginWindow.Show();
-            Close();
+        public void Navigate(object page)
+        {
+            MainFrame.Navigate(page);
         }
     }
 }
